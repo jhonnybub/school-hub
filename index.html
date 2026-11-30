@@ -67,7 +67,7 @@
 
     .greeting {
       font-size: 28px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: -0.4px;
       line-height: 1.15;
       color: var(--black);
@@ -94,9 +94,10 @@
       display: flex;
       gap: 20px;
       margin: -4px -24px 20px;
-      padding: 0 24px;
-      border-bottom: 1px solid var(--line);
+      padding: 0 16px;
+      border-bottom: 1px solid #EEE;
       overflow-x: auto;
+      white-space: nowrap;
       overscroll-behavior-x: contain;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
@@ -104,35 +105,53 @@
     .text-nav::-webkit-scrollbar { display: none; }
     .text-nav button {
       appearance: none;
+      position: relative;
       flex-shrink: 0;
       border: 0;
-      border-bottom: 2px solid transparent;
       background: none;
       min-height: 44px;
       padding: 10px 0 8px;
       margin-bottom: -1px;
       font-family: inherit;
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--muted);
+      font-size: 15px;
+      font-weight: 500;
+      color: #8A8A8A;
       cursor: pointer;
       line-height: 1.3;
       white-space: nowrap;
     }
-    .text-nav button[aria-selected="true"] { color: var(--black); border-bottom-color: var(--black); }
+    .text-nav button[aria-selected="true"] {
+      color: #000;
+      font-weight: 700;
+    }
+    .text-nav button[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      left: 0;
+      bottom: -1px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: #000;
+    }
 
     .screen { display: none; }
     .screen.active { display: block; }
 
     .section { margin-top: 0; }
-    .section + .section { margin-top: 24px; }
+    .section + .section { margin-top: 0; }
 
     .section-title {
       font-size: 13px;
       font-weight: 600;
-      color: var(--black);
-      margin-bottom: 6px;
+      color: #6B6B6B;
+      letter-spacing: 0.02em;
+      margin: 28px 0 6px;
       line-height: 1.3;
+    }
+    .screen > .section:first-child > .section-title,
+    .screen > .section-title:first-child {
+      margin-top: 0;
     }
 
     button.section-link {
@@ -147,11 +166,12 @@
 
     .row {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--line);
+      min-height: 56px;
+      padding: 12px 0;
+      border-bottom: 1px solid #F0F0F0;
     }
     .row:last-child { border-bottom: 0; }
 
@@ -175,7 +195,7 @@
     .room {
       font-size: 13px;
       font-weight: 400;
-      color: var(--muted);
+      color: #8A8A8A;
       line-height: 1.3;
       margin-top: 2px;
     }
@@ -233,15 +253,19 @@
     }
 
     .type-tag {
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      color: #3A3A3A;
       line-height: 1.2;
       flex-shrink: 0;
-      padding: 1px 6px;
-      border: 1px solid #EEEEEE;
-      border-radius: 4px;
-      background: #F4F4F4;
+      padding: 2px 7px;
+      border: 0;
+      border-radius: 6px;
+      background: #F2F2F2;
+    }
+    .type-tag.urgent {
+      background: #FDECEC;
+      color: #E10600;
     }
 
     .empty, .info, .install-hint, .more-link, .intro, .newsletter-body {
@@ -289,8 +313,8 @@
     }
 
     .day-over {
-      font-size: 40px;
-      font-weight: 700;
+      font-size: 28px;
+      font-weight: 800;
       color: var(--black);
       line-height: 1.1;
       letter-spacing: -0.5px;
@@ -365,7 +389,7 @@
     .about-info { font-size: 13px; }
     .settings-text { font-size: 15px; color: var(--muted); line-height: 1.45; margin-bottom: 8px; }
     #screen-settings .push-area { margin-top: 4px; }
-    .brand { margin: 0 0 6px; font-size: 17px; font-weight: 700; letter-spacing: 0.04em; color: var(--black); text-align: right; }
+    .brand { margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: #8A8A8A; text-align: right; }
 
     /* ---- Weekly timetable (מערכת שבועית) ---- */
     .week-days {
@@ -1338,21 +1362,73 @@
     return fromText;
   }
 
-  function lessonRow(lesson, dayIso, over = false, dayLessons = []) {
+  function examTagHtml(label, dateIso, today, type) {
+    if (!label) return "";
+    const when = today || state.today || todayIsrael();
+    const kind = String(type || (label === "בוחן" ? "QUIZ" : label === "מבחן" ? "EXAM" : "")).toUpperCase();
+    const urgent = dateIso && EXAM_TYPES.has(kind) ? isUrgentCountdown(dateIso, when, kind) : false;
+    return `<span class="type-tag${urgent ? " urgent" : ""}">${escapeHtml(label)}</span>`;
+  }
+
+  function lessonMergeKey(lesson, dayIso, dayLessons) {
+    const subject = String((lesson && lesson.subject) || "שיעור").trim();
+    const flag = lessonFlag(lesson);
+    const examLabel = lessonExamTag(lesson, dayIso, dayLessons, state.exams);
+    return `${subject}\0${flag}\0${examLabel}`;
+  }
+
+  function mergeLessonGroups(lessons, dayIso) {
+    const groups = [];
+    const list = lessons || [];
+    list.forEach((lesson, index) => {
+      const filled = fillLessonTimes(lesson, Number(lesson && lesson.num) ? Number(lesson.num) - 1 : index);
+      const key = lessonMergeKey(filled, dayIso, list);
+      const prev = groups[groups.length - 1];
+      if (prev && prev.key === key) prev.lessons.push(filled);
+      else groups.push({ key, lessons: [filled] });
+    });
+    return groups;
+  }
+
+  function formatGroupTime(lessons) {
+    if (!lessons || !lessons.length) return "";
+    const start = timeText(lessons[0].start) || lessonStart(lessons[0]);
+    const end = timeText(lessons[lessons.length - 1].end);
+    if (start && end) return `${start}–${end}`;
+    return formatLessonTime(lessons[0]) || formatLessonTime(lessons[lessons.length - 1]);
+  }
+
+  function formatGroupRoom(lessons) {
+    const seen = new Set();
+    const rooms = [];
+    (lessons || []).forEach((lesson) => {
+      const room = formatRoom(lesson.room);
+      if (room && !seen.has(room)) {
+        seen.add(room);
+        rooms.push(room);
+      }
+    });
+    return rooms.join(" · ");
+  }
+
+  function lessonRow(lesson, dayIso, over = false, dayLessons = [], groupLessons = null) {
     const filled = fillLessonTimes(lesson, Number(lesson && lesson.num) ? Number(lesson.num) - 1 : 0);
-    const flag = lessonFlag(filled);
+    const group = (groupLessons && groupLessons.length) ? groupLessons : [filled];
+    const head = group[0];
+    const flag = lessonFlag(head);
     const cancelled = flag === "בוטל";
-    const subject = escapeHtml(filled.subject || "שיעור");
-    const examLabel = lessonExamTag(filled, dayIso, dayLessons, state.exams);
-    const examTagHtml = examLabel ? `<span class="type-tag">${escapeHtml(examLabel)}</span>` : "";
+    const subject = escapeHtml(head.subject || "שיעור");
+    const examLabel = lessonExamTag(head, dayIso, dayLessons, state.exams);
+    const examHtml = examTagHtml(examLabel, examLabel ? dayIso : "", state.today);
     const flagHtml = flag ? `<span class="flag">${escapeHtml(flag)}</span>` : "";
-    const done = isLessonDone(filled, dayIso);
+    const last = group[group.length - 1];
+    const done = isLessonDone(last, dayIso);
     const checkHtml = done ? `<span class="done-mark" aria-label="השיעור הסתיים">✓</span>` : "";
-    const room = formatRoom(filled.room);
-    const time = escapeHtml(formatLessonTime(filled));
+    const room = formatGroupRoom(group);
+    const time = escapeHtml(formatGroupTime(group));
     return `<div class="row${cancelled ? " cancelled" : ""}${done ? " done" : ""}${over ? " over" : ""}">
       <div class="row-start">
-        <div class="row-top"><span class="subject">${subject}</span>${examTagHtml}${checkHtml}${flagHtml}</div>
+        <div class="row-top"><span class="subject">${subject}</span>${examHtml}${checkHtml}${flagHtml}</div>
         ${room ? `<div class="room">${escapeHtml(room)}</div>` : ""}
       </div>
       ${time ? `<div class="time">${time}</div>` : ""}
@@ -1363,7 +1439,7 @@
     const type = (item.type || "").toUpperCase();
     const subject = escapeHtml(examSubject(item));
     const typeLabel = eventTypeLabel(item);
-    const tagHtml = typeLabel ? `<span class="type-tag">${escapeHtml(typeLabel)}</span>` : "";
+    const tagHtml = examTagHtml(typeLabel, dateIso, today, type);
     const dateLine = dateIso ? formatExamDate(dateIso) : "";
     const [delta, label] = dateIso ? daysUntilLabel(dateIso, today) : [null, ""];
     const urgent = dateIso ? isUrgentCountdown(dateIso, today, type) : false;
@@ -1394,7 +1470,7 @@
       }
       const over = isDayOver(picked.day, picked.date);
       if (over) parts.push(DAY_OVER_HTML);
-      parts.push((picked.day.lessons || []).map((lesson) => lessonRow(lesson, picked.date, over, picked.day.lessons)).join(""));
+      parts.push(mergeLessonGroups(picked.day.lessons || [], picked.date).map((g) => lessonRow(g.lessons[0], picked.date, over, picked.day.lessons, g.lessons)).join(""));
     } else if (schedule) {
       parts.push(`<p class="info">המערכת למחר עוד לא עודכנה.</p>`);
     } else {
@@ -1431,7 +1507,7 @@
       const lessons = day.lessons || [];
       const over = isToday && isDayOver(day, iso);
       const rows = lessons.length
-        ? (over ? DAY_OVER_HTML : "") + lessons.map((lesson) => lessonRow(lesson, iso, over, lessons)).join("")
+        ? (over ? DAY_OVER_HTML : "") + mergeLessonGroups(lessons, iso).map((g) => lessonRow(g.lessons[0], iso, over, lessons, g.lessons)).join("")
         : `<p class="empty">אין שיעורים ביום זה.</p>`;
       let title;
       if (iso) title = `${isToday ? "היום · " : ""}${formatLongDate(iso)}`;
@@ -1686,10 +1762,12 @@
     });
     const nav = document.getElementById("text-nav");
     const sel = nav.querySelector(`button[data-target="${target}"]`);
-    if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: "nearest", inline: "nearest" });
     nav.querySelectorAll("button").forEach((btn) => {
       btn.setAttribute("aria-selected", btn.dataset.target === target ? "true" : "false");
     });
+    if (sel && sel.scrollIntoView) {
+      requestAnimationFrame(() => sel.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" }));
+    }
     updateHeader(target);
     const gear = document.getElementById("gear");
     if (gear) gear.setAttribute("aria-pressed", target === "settings" ? "true" : "false");
