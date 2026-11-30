@@ -1245,11 +1245,106 @@
       .slice(0, limit);
   }
 
-  function lessonRow(lesson, dayIso, over = false) {
+  function examConsonants(s) {
+    return hwNorm(s).replace(/[וי]/g, "");
+  }
+
+  function examSubjectMatch(lessonSubject, examTitle) {
+    const title = String(examTitle || "").trim();
+    if (!title) return false;
+    const parts = String(lessonSubject || "").split("/").map((s) => s.trim()).filter(Boolean);
+    const candidates = parts.length ? parts : [String(lessonSubject || "")];
+    return candidates.some((part) => {
+      if (hwSubjectMatch(part, title)) return true;
+      const ca = examConsonants(hwRoot(part));
+      const cb = examConsonants(hwRoot(title));
+      return !!ca && !!cb && ca === cb;
+    });
+  }
+
+  function examLessonNums(item) {
+    if (!item || typeof item !== "object") return [];
+    const raw = item.lessons ?? item.lessonNums ?? item.lesson_nums ?? item.periods
+      ?? item.hours ?? item.nums ?? item.period ?? item.lesson ?? item.lesson_num
+      ?? item.hour ?? item.slots ?? item.periodNums;
+    if (raw == null || raw === "") return [];
+    const values = Array.isArray(raw) ? raw : [raw];
+    const nums = [];
+    for (const v of values) {
+      if (typeof v === "number" && Number.isFinite(v)) {
+        nums.push(Number(v));
+        continue;
+      }
+      const text = String(v).trim();
+      if (!text) continue;
+      const matches = text.match(/\d+/g);
+      if (!matches) continue;
+      if (/[–\-עד]/.test(text) && matches.length >= 2) {
+        const a = Number(matches[0]);
+        const b = Number(matches[matches.length - 1]);
+        const lo = Math.min(a, b);
+        const hi = Math.max(a, b);
+        for (let n = lo; n <= hi; n++) nums.push(n);
+      } else {
+        matches.forEach((m) => nums.push(Number(m)));
+      }
+    }
+    return [...new Set(nums.filter((n) => Number.isInteger(n) && n > 0))];
+  }
+
+  function examLabelFromLessonText(lesson) {
+    if (!lesson || typeof lesson !== "object") return "";
+    const type = String(lesson.examType || lesson.eventType || lesson.type || "").toUpperCase();
+    if (EXAM_TYPES.has(type)) {
+      return eventTypeLabel({ type, typeLabel: lesson.typeLabel }) || TYPE_LABELS[type] || "";
+    }
+    if (lesson.exam === true || lesson.isExam === true || lesson.is_exam === true) return "מבחן";
+    if (lesson.quiz === true || lesson.isQuiz === true || lesson.is_quiz === true) return "בוחן";
+    const fields = [
+      lesson.subject, lesson.note, lesson.notes, lesson.comment, lesson.comments,
+      lesson.remark, lesson.remarks, lesson.title, lesson.description, lesson.change_text,
+    ];
+    const text = fields.filter((x) => typeof x === "string" && x).join(" ");
+    if (/בוחן/.test(text) && !/מבחן/.test(text)) return "בוחן";
+    if (/מבחן/.test(text)) return "מבחן";
+    return "";
+  }
+
+  function lessonExamTag(lesson, dayIso, dayLessons, exams) {
+    const fromText = examLabelFromLessonText(lesson);
+    const events = (exams && exams.events) || (state.exams && state.exams.events) || [];
+    const num = Number(lesson && lesson.num);
+    const matches = [];
+    for (const item of events) {
+      const type = String(item.type || "").toUpperCase();
+      if (!EXAM_TYPES.has(type)) continue;
+      const iso = (parseISODate(item.eventDate || item.date) || {}).iso;
+      if (!iso || iso !== dayIso) continue;
+      const nums = examLessonNums(item);
+      if (nums.length && Number.isInteger(num) && !nums.includes(num)) continue;
+      if (!examSubjectMatch(lesson && lesson.subject, examSubject(item))) continue;
+      matches.push(item);
+    }
+    if (matches.length) {
+      const item = matches.find((x) => String(x.type || "").toUpperCase() === "EXAM") || matches[0];
+      const label = eventTypeLabel(item) || TYPE_LABELS[String(item.type || "").toUpperCase()] || "מבחן";
+      const nums = examLessonNums(item);
+      if (nums.length) return label;
+      const siblings = (dayLessons || []).filter((l) => examSubjectMatch(l && l.subject, examSubject(item)));
+      const changedSibs = siblings.filter((l) => lessonFlag(l) === "שינוי");
+      if (changedSibs.length && lessonFlag(lesson) !== "שינוי" && !fromText) return "";
+      return label;
+    }
+    return fromText;
+  }
+
+  function lessonRow(lesson, dayIso, over = false, dayLessons = []) {
     const filled = fillLessonTimes(lesson, Number(lesson && lesson.num) ? Number(lesson.num) - 1 : 0);
     const flag = lessonFlag(filled);
     const cancelled = flag === "בוטל";
     const subject = escapeHtml(filled.subject || "שיעור");
+    const examLabel = lessonExamTag(filled, dayIso, dayLessons, state.exams);
+    const examTagHtml = examLabel ? `<span class="type-tag">${escapeHtml(examLabel)}</span>` : "";
     const flagHtml = flag ? `<span class="flag">${escapeHtml(flag)}</span>` : "";
     const done = isLessonDone(filled, dayIso);
     const checkHtml = done ? `<span class="done-mark" aria-label="השיעור הסתיים">✓</span>` : "";
@@ -1257,7 +1352,7 @@
     const time = escapeHtml(formatLessonTime(filled));
     return `<div class="row${cancelled ? " cancelled" : ""}${done ? " done" : ""}${over ? " over" : ""}">
       <div class="row-start">
-        <div class="row-top"><span class="subject">${subject}</span>${checkHtml}${flagHtml}</div>
+        <div class="row-top"><span class="subject">${subject}</span>${examTagHtml}${checkHtml}${flagHtml}</div>
         ${room ? `<div class="room">${escapeHtml(room)}</div>` : ""}
       </div>
       ${time ? `<div class="time">${time}</div>` : ""}
@@ -1299,7 +1394,7 @@
       }
       const over = isDayOver(picked.day, picked.date);
       if (over) parts.push(DAY_OVER_HTML);
-      parts.push((picked.day.lessons || []).map((lesson) => lessonRow(lesson, picked.date, over)).join(""));
+      parts.push((picked.day.lessons || []).map((lesson) => lessonRow(lesson, picked.date, over, picked.day.lessons)).join(""));
     } else if (schedule) {
       parts.push(`<p class="info">המערכת למחר עוד לא עודכנה.</p>`);
     } else {
@@ -1336,7 +1431,7 @@
       const lessons = day.lessons || [];
       const over = isToday && isDayOver(day, iso);
       const rows = lessons.length
-        ? (over ? DAY_OVER_HTML : "") + lessons.map((lesson) => lessonRow(lesson, iso, over)).join("")
+        ? (over ? DAY_OVER_HTML : "") + lessons.map((lesson) => lessonRow(lesson, iso, over, lessons)).join("")
         : `<p class="empty">אין שיעורים ביום זה.</p>`;
       let title;
       if (iso) title = `${isToday ? "היום · " : ""}${formatLongDate(iso)}`;
