@@ -701,6 +701,39 @@
       text-align: left;
       direction: ltr;
     }
+
+    /* ---- Practice quizzes (תרגול) ---- */
+    .qz-row { width: 100%; appearance: none; background: none; border: 0; border-bottom: 1px solid #F0F0F0; font-family: inherit; text-align: right; cursor: pointer; color: inherit; }
+    .qz-row:last-child { border-bottom: 0; }
+    .practice-link { appearance: none; border: 0; background: none; padding: 0; font-family: inherit; font-size: 13px; font-weight: 600; color: #000; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; flex-shrink: 0; }
+    .qz-chev { color: #8A8A8A; font-size: 17px; flex-shrink: 0; }
+    .qz-score { font-size: 15px; font-weight: 600; color: #000; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+    .qz-score.low { color: #E10600; }
+    .qz-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .qz-back { appearance: none; border: 0; background: none; padding: 6px 0; font-family: inherit; font-size: 15px; font-weight: 600; color: #000; cursor: pointer; }
+    .qz-count { font-size: 13px; color: #6B6B6B; font-variant-numeric: tabular-nums; }
+    .qz-bar { height: 4px; border-radius: 2px; background: #F0F0F0; overflow: hidden; margin-bottom: 24px; }
+    .qz-bar > span { display: block; height: 100%; background: #000; border-radius: 2px; }
+    .qz-meta { display: flex; gap: 6px; margin-bottom: 10px; }
+    .qz-prompt { font-size: 20px; font-weight: 700; line-height: 1.35; letter-spacing: -0.2px; margin-bottom: 20px; }
+    .qz-opts { display: flex; flex-direction: column; gap: 10px; }
+    .qz-opt { appearance: none; width: 100%; min-height: 52px; padding: 12px 14px; border: 1px solid #E4E4E4; border-radius: 10px; background: #fff; font-family: inherit; font-size: 16px; font-weight: 500; color: #000; text-align: right; cursor: pointer; line-height: 1.35; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .qz-opt:disabled { cursor: default; }
+    .qz-opt.right { border-color: #000; border-width: 2px; font-weight: 700; }
+    .qz-opt.wrong { border-color: #E10600; color: #E10600; background: #FDECEC; }
+    .qz-opt.dim { color: #8A8A8A; }
+    .qz-mark { font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .qz-fb { margin-top: 18px; padding: 14px; border-radius: 10px; background: #F6F6F6; }
+    .qz-fb-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .qz-fb-title.bad { color: #E10600; }
+    .qz-fb p { font-size: 15px; line-height: 1.5; color: #3A3A3A; }
+    .qz-answer { font-size: 16px; line-height: 1.5; color: #000; }
+    .qz-actions { display: flex; gap: 10px; margin-top: 20px; }
+    .qz-btn { appearance: none; flex: 1; min-height: 50px; border-radius: 10px; border: 1px solid #000; background: #000; color: #fff; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .qz-btn.ghost { background: #fff; color: #000; }
+    .qz-big { font-size: 56px; font-weight: 800; letter-spacing: -1px; line-height: 1; margin: 8px 0 6px; font-variant-numeric: tabular-nums; }
+    .qz-sub { font-size: 15px; color: #6B6B6B; }
+    .qz-wrong-a { font-size: 13px; color: #8A8A8A; line-height: 1.4; margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -722,6 +755,7 @@
       <button type="button" data-target="schedule">מערכת</button>
       <button type="button" data-target="week">שבועית</button>
       <button type="button" data-target="exams">מבחנים</button>
+      <button type="button" data-target="practice">תרגול</button>
       <button type="button" data-target="homework">שיעורי בית</button>
       <button type="button" data-target="newsletter">עלון</button>
       <button type="button" data-target="widgets">ווידג׳טים</button>
@@ -731,6 +765,7 @@
       <section class="screen active" id="screen-home" data-screen="home"></section>
       <section class="screen" id="screen-schedule" data-screen="schedule"></section>
       <section class="screen" id="screen-exams" data-screen="exams"></section>
+      <section class="screen" id="screen-practice" data-screen="practice"></section>
       <section class="screen" id="screen-week" data-screen="week"></section>
       <section class="screen" id="screen-homework" data-screen="homework"></section>
       <section class="screen" id="screen-newsletter" data-screen="newsletter"></section>
@@ -935,7 +970,7 @@
   const HE_MONTHS = ["בינואר", "בפברואר", "במרץ", "באפריל", "במאי", "ביוני", "ביולי", "באוגוסט", "בספטמבר", "באוקטובר", "בנובמבר", "בדצמבר"];
   const TYPE_LABELS = { EXAM: "מבחן", QUIZ: "בוחן", EVENT: "אירוע", VACATION: "חופשה" };
   const EXAM_TYPES = new Set(["EXAM", "QUIZ"]);
-  const SCREENS = ["home", "schedule", "week", "exams", "homework", "newsletter", "widgets", "settings"];
+  const SCREENS = ["home", "schedule", "week", "exams", "practice", "homework", "newsletter", "widgets", "settings"];
   const APP_VERSION = "2026.11.24 · v3.2";
   const CLASS_NAME = "ט׳3";
 
@@ -1428,7 +1463,7 @@
     const time = escapeHtml(formatGroupTime(group));
     return `<div class="row${cancelled ? " cancelled" : ""}${done ? " done" : ""}${over ? " over" : ""}">
       <div class="row-start">
-        <div class="row-top"><span class="subject">${subject}</span>${examHtml}${checkHtml}${flagHtml}</div>
+        <div class="row-top"><span class="subject">${subject}</span>${examHtml}${examLabel && !cancelled ? practiceLinkHtml(head.subject, dayIso) : ""}${checkHtml}${flagHtml}</div>
         ${room ? `<div class="room">${escapeHtml(room)}</div>` : ""}
       </div>
       ${time ? `<div class="time">${time}</div>` : ""}
@@ -1448,7 +1483,7 @@
       : "";
     return `<div class="row">
       <div class="row-start">
-        <div class="row-top"><span class="subject">${subject}</span>${tagHtml}</div>
+        <div class="row-top"><span class="subject">${subject}</span>${tagHtml}${EXAM_TYPES.has(type) && dateIso ? practiceLinkHtml(examSubject(item), dateIso) : ""}</div>
         ${dateLine ? `<div class="room">${escapeHtml(dateLine)}</div>` : ""}
       </div>
       ${countHtml}
@@ -1798,6 +1833,7 @@
     renderSchedule(document.getElementById("screen-schedule"), schedule, today);
     renderWeek(document.getElementById("screen-week"), today);
     renderExams(document.getElementById("screen-exams"), exams, today);
+    if (!qzState.active) renderPractice();
     renderNewsletter(document.getElementById("screen-newsletter"), newsletter);
     renderSettingsInfo();
     const current = location.hash.replace("#", "");
@@ -1882,6 +1918,14 @@
     });
     const widgetCopy = document.getElementById("widget-copy");
     if (widgetCopy) widgetCopy.addEventListener("click", copyWidgetScript);
+    document.addEventListener("click", (ev) => {
+      const link = ev.target.closest("[data-practice]");
+      if (!link) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      showScreen("practice");
+      qzOpen(link.dataset.practice);
+    });
     window.addEventListener("hashchange", () => showScreen(location.hash.replace("#", "")));
     const initial = location.hash.replace("#", "") || "home";
     showScreen(initial);
@@ -1894,6 +1938,279 @@
     hwEveningNotify();
   }
 
+
+
+  // ---- Practice quizzes (תרגול) ----
+  // Paul publishes data/quizzes/index.json + data/quizzes/<id>.json.
+  // Attempts live only on this phone (localStorage "schoolhub.quizHistory").
+  const QZ_HISTORY_KEY = "schoolhub.quizHistory";
+  const qzState = { index: [], cache: {}, active: null, view: "list" };
+
+  async function qzLoadIndex() {
+    try {
+      const res = await fetch("data/quizzes/index.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error("no index");
+      const data = await res.json();
+      qzState.index = Array.isArray(data) ? data.filter((x) => x && x.id) : [];
+    } catch { qzState.index = []; }
+  }
+
+  async function qzFetch(id) {
+    if (qzState.cache[id]) return qzState.cache[id];
+    const res = await fetch(`data/quizzes/${encodeURIComponent(id)}.json`, { cache: "no-cache" });
+    if (!res.ok) throw new Error("quiz missing");
+    const quiz = await res.json();
+    qzState.cache[id] = quiz;
+    return quiz;
+  }
+
+  function qzHistory() {
+    try {
+      const list = JSON.parse(localStorage.getItem(QZ_HISTORY_KEY) || "[]");
+      return Array.isArray(list) ? list : [];
+    } catch { return []; }
+  }
+
+  function qzSaveAttempt(attempt) {
+    const list = qzHistory();
+    list.push(attempt);
+    try { localStorage.setItem(QZ_HISTORY_KEY, JSON.stringify(list.slice(-200))); } catch (err) { console.error(err); }
+  }
+
+  function qzFor(subject, dateIso) {
+    if (!subject || !dateIso) return null;
+    return qzState.index.find((q) => q.examDate === dateIso && examSubjectMatch(subject, q.subject)) || null;
+  }
+
+  function practiceLinkHtml(subject, dateIso) {
+    const quiz = qzFor(subject, dateIso);
+    return quiz ? `<button type="button" class="practice-link" data-practice="${escapeHtml(quiz.id)}">תרגל</button>` : "";
+  }
+
+  function qzExamFor(quiz) {
+    const events = (state.exams && state.exams.events) || [];
+    return events.find((e) => EXAM_TYPES.has(String(e.type || "").toUpperCase())
+      && (parseISODate(e.eventDate || e.date) || {}).iso === quiz.examDate
+      && examSubjectMatch(examSubject(e), quiz.subject)) || null;
+  }
+
+  function qzShortDate(iso) {
+    const p = parseISODate(iso);
+    return p ? `${p.d}.${p.mo}` : "";
+  }
+
+  function qzScoreClass(pct) { return pct < 60 ? " low" : ""; }
+
+  function renderPractice() {
+    const root = document.getElementById("screen-practice");
+    if (!root) return;
+    qzState.active = null;
+    qzState.view = "list";
+    const today = state.today || todayIsrael();
+    const parts = [];
+    if (!qzState.index.length) {
+      parts.push(`<p class="empty">עוד אין בחנים. שלחו לפול חומר למבחן, והוא יכין בוחן תרגול.</p>`);
+    } else {
+      const bySubject = new Map();
+      qzState.index.slice().sort((a, b) => (a.examDate || "9999").localeCompare(b.examDate || "9999"))
+        .forEach((q) => {
+          const key = q.subject || "כללי";
+          if (!bySubject.has(key)) bySubject.set(key, []);
+          bySubject.get(key).push(q);
+        });
+      for (const [subject, list] of bySubject) {
+        parts.push(`<section class="section"><h2 class="section-title">${escapeHtml(subject)}</h2>`);
+        list.forEach((q) => {
+          const exam = qzExamFor(q);
+          let meta = `${q.count || 0} שאלות`;
+          let pill = "";
+          let countHtml = "";
+          if (exam) {
+            const type = String(exam.type || "").toUpperCase();
+            pill = examTagHtml(eventTypeLabel(exam), q.examDate, today, type);
+            meta = `${formatExamDate(q.examDate)} · ${meta}`;
+            const [, label] = daysUntilLabel(q.examDate, today);
+            if (q.examDate >= today) countHtml = `<div class="count${isUrgentCountdown(q.examDate, today, type) ? " urgent" : ""}">${escapeHtml(label)}</div>`;
+          }
+          parts.push(`<button type="button" class="row qz-row" data-qz-open="${escapeHtml(q.id)}">
+            <div class="row-start">
+              <div class="row-top"><span class="subject">${escapeHtml(q.title || "בוחן")}</span>${pill}</div>
+              <div class="room">${escapeHtml(meta)}</div>
+            </div>
+            ${countHtml || `<span class="qz-chev" aria-hidden="true">‹</span>`}
+          </button>`);
+        });
+        parts.push(`</section>`);
+      }
+    }
+    const hist = qzHistory().map((a, i) => ({ ...a, _i: i })).reverse();
+    parts.push(`<section class="section"><h2 class="section-title">היסטוריה</h2>`);
+    if (!hist.length) {
+      parts.push(`<p class="info">עוד לא עשית אף בוחן.</p>`);
+    } else {
+      hist.slice(0, 30).forEach((a) => {
+        const pct = a.total ? Math.round((a.score / a.total) * 100) : 0;
+        const label = [a.subject, a.title].filter(Boolean).join(" · ");
+        parts.push(`<button type="button" class="row qz-row" data-qz-attempt="${a._i}">
+          <div class="row-start">
+            <div class="row-top"><span class="subject">${escapeHtml(label || a.quizId)}</span>${a.retry ? `<span class="type-tag">טעויות</span>` : ""}</div>
+            <div class="room"><bdi dir="ltr">${escapeHtml(qzShortDate(a.date))} · ${a.score}/${a.total}</bdi></div>
+          </div>
+          <span class="qz-score${qzScoreClass(pct)}">${pct}%</span>
+        </button>`);
+      });
+    }
+    parts.push(`</section>`);
+    root.innerHTML = parts.join("");
+    root.querySelectorAll("[data-qz-open]").forEach((b) => b.addEventListener("click", () => qzOpen(b.dataset.qzOpen)));
+    root.querySelectorAll("[data-qz-attempt]").forEach((b) => b.addEventListener("click", () => qzShowAttempt(Number(b.dataset.qzAttempt))));
+  }
+
+  async function qzOpen(id, onlyIds = null) {
+    const root = document.getElementById("screen-practice");
+    root.innerHTML = `<p class="info">טוען…</p>`;
+    let quiz;
+    try { quiz = await qzFetch(id); } catch {
+      root.innerHTML = `<p class="info">לא הצלחתי לטעון את הבוחן.</p>`;
+      return;
+    }
+    const all = Array.isArray(quiz.questions) ? quiz.questions : [];
+    const questions = onlyIds ? all.filter((q) => onlyIds.includes(q.id)) : all;
+    qzState.active = { quiz, questions, i: 0, answers: [], retry: !!onlyIds, answered: false };
+    qzState.view = "run";
+    qzRenderQuestion();
+    window.scrollTo(0, 0);
+  }
+
+  function qzTopHtml(run) {
+    const n = run.questions.length;
+    const pct = n ? Math.round(((run.i + (run.answered ? 1 : 0)) / n) * 100) : 0;
+    return `<div class="qz-top"><button type="button" class="qz-back" data-qz-exit>יציאה</button><span class="qz-count">${run.i + 1} מתוך ${n}</span></div>
+      <div class="qz-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>`;
+  }
+
+  function qzTypeLabel(type) {
+    return type === "mc" ? "אמריקאית" : type === "tf" ? "נכון / לא נכון" : "שאלה פתוחה";
+  }
+
+  function qzRenderQuestion() {
+    const run = qzState.active;
+    const root = document.getElementById("screen-practice");
+    const q = run.questions[run.i];
+    const ans = run.answers[run.i];
+    const type = String(q.type || "").toLowerCase();
+    let body = "";
+    if (type === "mc" || type === "tf") {
+      const options = type === "mc" ? q.options : ["נכון", "לא נכון"];
+      const correctIdx = type === "mc" ? Number(q.correct) : (q.correct ? 0 : 1);
+      body = `<div class="qz-opts">${options.map((opt, idx) => {
+        let cls = "qz-opt", mark = "";
+        if (ans) {
+          if (idx === correctIdx) { cls += " right"; mark = "✓"; }
+          else if (idx === ans.choice) { cls += " wrong"; mark = "✕"; }
+          else cls += " dim";
+        }
+        return `<button type="button" class="${cls}" data-qz-choice="${idx}" ${ans ? "disabled" : ""}><span>${escapeHtml(opt)}</span>${mark ? `<span class="qz-mark">${mark}</span>` : ""}</button>`;
+      }).join("")}</div>`;
+      if (ans) {
+        body += `<div class="qz-fb"><p class="qz-fb-title${ans.correct ? "" : " bad"}">${ans.correct ? "נכון!" : "לא נכון"}</p>${q.explanation ? `<p>${escapeHtml(q.explanation)}</p>` : ""}</div>`;
+      }
+    } else {
+      if (!run.revealed) {
+        body = `<div class="qz-actions"><button type="button" class="qz-btn ghost" data-qz-reveal>הצג תשובה</button></div>`;
+      } else {
+        body = `<div class="qz-fb"><p class="qz-fb-title">תשובה לדוגמה</p><p class="qz-answer">${escapeHtml(q.answer || "")}</p>${q.explanation ? `<p style="margin-top:8px">${escapeHtml(q.explanation)}</p>` : ""}</div>`;
+        if (!ans) {
+          body += `<div class="qz-actions"><button type="button" class="qz-btn" data-qz-self="1">ידעתי</button><button type="button" class="qz-btn ghost" data-qz-self="0">לא ידעתי</button></div>`;
+        } else {
+          body += `<p class="qz-sub" style="margin-top:12px">סימנת: ${ans.correct ? "ידעתי" : "לא ידעתי"}</p>`;
+        }
+      }
+    }
+    const last = run.i === run.questions.length - 1;
+    const next = ans ? `<div class="qz-actions"><button type="button" class="qz-btn" data-qz-next>${last ? "לתוצאה" : "הבאה"}</button></div>` : "";
+    root.innerHTML = `${qzTopHtml(run)}
+      <div class="qz-meta"><span class="type-tag">${escapeHtml(qzTypeLabel(type))}</span>${run.retry ? `<span class="type-tag">טעויות בלבד</span>` : ""}</div>
+      <p class="qz-prompt">${escapeHtml(q.prompt)}</p>${body}${next}`;
+    root.querySelector("[data-qz-exit]").addEventListener("click", renderPractice);
+    root.querySelectorAll("[data-qz-choice]").forEach((b) => b.addEventListener("click", () => {
+      const choice = Number(b.dataset.qzChoice);
+      const correctIdx = type === "mc" ? Number(q.correct) : (q.correct ? 0 : 1);
+      run.answers[run.i] = { id: q.id, choice, correct: choice === correctIdx };
+      run.answered = true;
+      qzRenderQuestion();
+    }));
+    const reveal = root.querySelector("[data-qz-reveal]");
+    if (reveal) reveal.addEventListener("click", () => { run.revealed = true; qzRenderQuestion(); });
+    root.querySelectorAll("[data-qz-self]").forEach((b) => b.addEventListener("click", () => {
+      run.answers[run.i] = { id: q.id, correct: b.dataset.qzSelf === "1" };
+      run.answered = true;
+      qzRenderQuestion();
+    }));
+    const nextBtn = root.querySelector("[data-qz-next]");
+    if (nextBtn) nextBtn.addEventListener("click", () => {
+      if (last) return qzFinish();
+      run.i += 1;
+      run.answered = false;
+      run.revealed = false;
+      qzRenderQuestion();
+      window.scrollTo(0, 0);
+    });
+  }
+
+  function qzFinish() {
+    const run = qzState.active;
+    const score = run.answers.filter((a) => a && a.correct).length;
+    const wrongIds = run.answers.filter((a) => a && !a.correct).map((a) => a.id);
+    const attempt = {
+      quizId: run.quiz.id,
+      subject: run.quiz.subject || "",
+      title: run.quiz.title || "",
+      date: todayIsrael(),
+      at: new Date().toISOString(),
+      score,
+      total: run.questions.length,
+      wrong: wrongIds,
+      retry: run.retry,
+    };
+    qzSaveAttempt(attempt);
+    qzRenderResult(attempt, run.quiz, true);
+  }
+
+  function qzRenderResult(attempt, quiz, fresh) {
+    qzState.active = { quiz, questions: [], result: true };
+    qzState.view = "result";
+    const root = document.getElementById("screen-practice");
+    const pct = attempt.total ? Math.round((attempt.score / attempt.total) * 100) : 0;
+    const byId = new Map((quiz.questions || []).map((q) => [q.id, q]));
+    const wrongRows = (attempt.wrong || []).map((id) => byId.get(id)).filter(Boolean).map((q) => {
+      const type = String(q.type || "").toLowerCase();
+      const right = type === "mc" ? q.options[Number(q.correct)] : type === "tf" ? (q.correct ? "נכון" : "לא נכון") : q.answer;
+      return `<div class="row"><div class="row-start"><div class="row-top"><span class="subject" style="font-size:16px">${escapeHtml(q.prompt)}</span></div><div class="qz-wrong-a">התשובה: ${escapeHtml(right || "")}</div></div></div>`;
+    }).join("");
+    const title = [quiz.subject, quiz.title].filter(Boolean).join(" · ");
+    root.innerHTML = `<div class="qz-top"><button type="button" class="qz-back" data-qz-exit>חזרה</button><span class="qz-count"><bdi dir="ltr">${escapeHtml(qzShortDate(attempt.date))}</bdi></span></div>
+      <p class="qz-sub">${escapeHtml(title)}${attempt.retry ? " · טעויות בלבד" : ""}</p>
+      <p class="qz-big${qzScoreClass(pct)}" style="${pct < 60 ? "color:#E10600" : ""}">${pct}%</p>
+      <p class="qz-sub">${attempt.score} מתוך ${attempt.total} נכונות</p>
+      ${wrongRows ? `<section class="section"><h2 class="section-title">טעויות · ${attempt.wrong.length}</h2>${wrongRows}</section>` : `<p class="info" style="margin-top:20px">אין טעויות, כל הכבוד!</p>`}
+      <div class="qz-actions">${attempt.wrong && attempt.wrong.length ? `<button type="button" class="qz-btn" data-qz-retry>תרגל רק טעויות</button>` : ""}<button type="button" class="qz-btn ghost" data-qz-again>מהתחלה</button></div>`;
+    root.querySelector("[data-qz-exit]").addEventListener("click", renderPractice);
+    const retry = root.querySelector("[data-qz-retry]");
+    if (retry) retry.addEventListener("click", () => qzOpen(quiz.id, attempt.wrong.slice()));
+    root.querySelector("[data-qz-again]").addEventListener("click", () => qzOpen(quiz.id));
+    window.scrollTo(0, 0);
+  }
+
+  async function qzShowAttempt(i) {
+    const attempt = qzHistory()[i];
+    if (!attempt) return;
+    let quiz;
+    try { quiz = await qzFetch(attempt.quizId); } catch {
+      quiz = { id: attempt.quizId, subject: attempt.subject, title: attempt.title, questions: [] };
+    }
+    qzRenderResult(attempt, quiz, false);
+  }
 
   // ---- Homework checklist (שיעורי בית) ----
   // Everything lives on the phone: localStorage (source of truth) plus a copy in
@@ -2355,7 +2672,7 @@
   }
 
   setupPush();
-  Promise.all([loadData(), loadBase()]).then(([raw, base]) => {
+  Promise.all([loadData(), loadBase(), qzLoadIndex()]).then(([raw, base]) => {
     weekState.base = base;
     boot(raw);
   });
