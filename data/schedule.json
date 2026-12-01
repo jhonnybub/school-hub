@@ -1,74 +1,5 @@
 [
   {
-    "date": "2026-11-30",
-    "class": "ט׳3",
-    "lessons": [
-      {
-        "num": 1,
-        "start": null,
-        "end": null,
-        "subject": "אנגלית",
-        "teacher": "רונית/אינה",
-        "room": null,
-        "status": null
-      },
-      {
-        "num": 2,
-        "start": null,
-        "end": null,
-        "subject": "אנגלית",
-        "teacher": "רונית/אינה",
-        "room": null,
-        "status": null
-      },
-      {
-        "num": 3,
-        "start": null,
-        "end": null,
-        "subject": "ערבית",
-        "teacher": "יובל",
-        "room": "ט׳3",
-        "status": null
-      },
-      {
-        "num": 4,
-        "start": null,
-        "end": null,
-        "subject": "מתמטיקה",
-        "teacher": "קרן/איתן",
-        "room": null,
-        "status": "changed"
-      },
-      {
-        "num": 5,
-        "start": null,
-        "end": null,
-        "subject": "עברית",
-        "teacher": "תמי",
-        "room": "ט׳3",
-        "status": null
-      },
-      {
-        "num": 6,
-        "start": null,
-        "end": null,
-        "subject": "עברית",
-        "teacher": "תמי",
-        "room": "ט׳3",
-        "status": null
-      },
-      {
-        "num": 7,
-        "start": null,
-        "end": null,
-        "subject": "מתמטיקה 5 יח'",
-        "teacher": "קרן",
-        "room": "ט׳3",
-        "status": null
-      }
-    ]
-  },
-  {
     "date": "2026-12-01",
     "class": "ט׳3",
     "lessons": [
@@ -116,6 +47,66 @@
         "teacher": "חגית/קרן",
         "room": null,
         "status": "cancelled"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "class": "ט׳3",
+    "lessons": [
+      {
+        "num": 1,
+        "start": null,
+        "end": null,
+        "subject": "הדרכת שיננית",
+        "teacher": "בתיה",
+        "room": "אודיטוריום",
+        "status": "changed"
+      },
+      {
+        "num": 2,
+        "start": null,
+        "end": null,
+        "subject": "חינוך",
+        "teacher": "בתיה",
+        "room": null,
+        "status": "changed"
+      },
+      {
+        "num": 3,
+        "start": null,
+        "end": null,
+        "subject": "מתמטיקה",
+        "teacher": "קרן/חגית",
+        "room": null,
+        "status": null
+      },
+      {
+        "num": 4,
+        "start": null,
+        "end": null,
+        "subject": "אנגלית",
+        "teacher": "תמי/אינה",
+        "room": null,
+        "status": "changed"
+      },
+      {
+        "num": 5,
+        "start": null,
+        "end": null,
+        "subject": "מתמטיקה",
+        "teacher": "קרן/חגית",
+        "room": null,
+        "status": null
+      },
+      {
+        "num": 6,
+        "start": null,
+        "end": null,
+        "subject": "אנגלית",
+        "teacher": "רונית/אינה",
+        "room": null,
+        "status": null
       }
     ]
   }
