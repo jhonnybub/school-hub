@@ -1,74 +1,68 @@
 [
   {
-    "eventDate": "2026-12-01",
-    "type": "EXAM",
-    "title": "ביולגיה",
-    "typeLabel": "מבחן"
-  },
-  {
     "eventDate": "2026-12-03",
     "type": "EXAM",
-    "title": "עברית",
-    "typeLabel": "מבחן"
+    "typeLabel": "מבחן",
+    "title": "עברית"
   },
   {
     "eventDate": "2026-12-13",
     "type": "EVENT",
-    "title": "רופא שיניים",
-    "typeLabel": "אירוע"
+    "typeLabel": "אירוע",
+    "title": "רופא שיניים"
   },
   {
     "eventDate": "2026-12-14",
     "type": "QUIZ",
-    "title": "מתמטיקה",
-    "typeLabel": "בוחן"
+    "typeLabel": "בוחן",
+    "title": "מתמטיקה"
   },
   {
     "eventDate": "2026-12-17",
     "type": "EXAM",
-    "title": "פיזיקה",
-    "typeLabel": "מבחן"
+    "typeLabel": "מבחן",
+    "title": "פיזיקה"
   },
   {
     "eventDate": "2026-12-21",
     "type": "EXAM",
-    "title": "אנגלית",
-    "typeLabel": "מבחן"
+    "typeLabel": "מבחן",
+    "title": "אנגלית"
   },
   {
     "eventDate": "2026-12-28",
     "type": "QUIZ",
-    "title": "מתמטיקה",
-    "typeLabel": "בוחן"
+    "typeLabel": "בוחן",
+    "title": "מתמטיקה"
   },
   {
     "eventDate": "2026-12-31",
     "type": "EVENT",
-    "title": "רב תרבותי- סיור לרמלה",
-    "typeLabel": "אירוע"
+    "typeLabel": "אירוע",
+    "title": "רב תרבותי- סיור לרמלה"
   },
   {
     "eventDate": "2027-01-03",
     "type": "QUIZ",
-    "title": "היסטוריה",
-    "typeLabel": "בוחן"
+    "typeLabel": "בוחן",
+    "title": "היסטוריה"
   },
   {
     "eventDate": "2027-01-05",
     "type": "EXAM",
-    "title": "ערבית",
-    "typeLabel": "מבחן"
+    "typeLabel": "מבחן",
+    "title": "ערבית"
   },
   {
     "eventDate": "2027-03-17",
     "type": "EVENT",
-    "title": "טיול מסלול רב תרבותי",
-    "typeLabel": "אירוע"
+    "typeLabel": "אירוע",
+    "title": "טיול מסלול רב תרבותי"
   },
   {
     "eventDate": "2027-03-18",
     "type": "EVENT",
-    "title": "טיול מסלול רב תרבותי",
-    "typeLabel": "אירוע"
+    "typeLabel": "אירוע",
+    "title": "טיול מסלול רב תרבותי"
   }
 ]
