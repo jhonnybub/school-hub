@@ -1,11 +1,5 @@
 [
   {
-    "eventDate": "2026-12-03",
-    "type": "EXAM",
-    "typeLabel": "מבחן",
-    "title": "עברית"
-  },
-  {
     "eventDate": "2026-12-13",
     "type": "EVENT",
     "typeLabel": "אירוע",
