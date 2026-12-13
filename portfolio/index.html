@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100e16">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="תיק העבודות של יהונתן — עבודות, אפליקציות ויצירות, שמורות בטלפון.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="תיק עבודות">
+  <meta name="application-name" content="תיק עבודות">
+  <meta name="format-detection" content="telephone=no">
+  <title>תיק עבודות</title>
+  <link rel="manifest" href="/school-hub/portfolio/manifest.json">
+  <link rel="apple-touch-icon" href="/school-hub/portfolio/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/school-hub/portfolio/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/school-hub/portfolio/icon-192.png">
+  <script>
+    (function () {
+      try {
+        var choice = localStorage.getItem("tikAvodot.theme") || "system";
+        var dark = choice === "dark" || (choice !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.documentElement.dataset.themeChoice = choice;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", dark ? "#100e16" : "#f3efe7");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app"></div>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <div id="overlay" hidden></div>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
