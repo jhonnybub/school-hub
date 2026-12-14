@@ -1,11 +1,5 @@
 [
   {
-    "eventDate": "2026-12-13",
-    "type": "EVENT",
-    "typeLabel": "אירוע",
-    "title": "רופא שיניים"
-  },
-  {
     "eventDate": "2026-12-14",
     "type": "QUIZ",
     "typeLabel": "בוחן",

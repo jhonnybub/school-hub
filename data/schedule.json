@@ -1,14 +1,14 @@
 [
   {
-    "date": "2026-12-03",
+    "date": "2026-12-15",
     "class": "ט׳3",
     "lessons": [
       {
         "num": 1,
         "start": null,
         "end": null,
-        "subject": "עברית",
-        "teacher": "לין",
+        "subject": "באודיטוריום",
+        "teacher": "בתיה",
         "room": null,
         "status": "changed"
       },
@@ -16,64 +16,13 @@
         "num": 2,
         "start": null,
         "end": null,
-        "subject": "עברית",
-        "teacher": "תמי",
+        "subject": "באודיטוריום",
+        "teacher": "בתיה",
         "room": null,
-        "status": null
+        "status": "changed"
       },
       {
         "num": 3,
-        "start": null,
-        "end": null,
-        "subject": "חינוך גופני",
-        "teacher": "איתן",
-        "room": null,
-        "status": "changed"
-      },
-      {
-        "num": 4,
-        "start": null,
-        "end": null,
-        "subject": "היסטוריה",
-        "teacher": "לין",
-        "room": "ט׳3",
-        "status": null
-      },
-      {
-        "num": 5,
-        "start": null,
-        "end": null,
-        "subject": "חינוך",
-        "teacher": "בתיה",
-        "room": null,
-        "status": "cancelled"
-      },
-      {
-        "num": 6,
-        "start": null,
-        "end": null,
-        "subject": "מזרחנות-רב תרבות",
-        "teacher": "יובל",
-        "room": null,
-        "status": null
-      }
-    ]
-  },
-  {
-    "date": "2026-12-13",
-    "class": "ט׳3",
-    "lessons": [
-      {
-        "num": 1,
-        "start": null,
-        "end": null,
-        "subject": "פיזיקה",
-        "teacher": "סבטלנה",
-        "room": "מעבדה ב'",
-        "status": null
-      },
-      {
-        "num": 2,
         "start": null,
         "end": null,
         "subject": "ביולוגיה",
@@ -82,29 +31,20 @@
         "status": null
       },
       {
-        "num": 3,
-        "start": null,
-        "end": null,
-        "subject": "ספרות",
-        "teacher": "רוחלה",
-        "room": "ט'3",
-        "status": null
-      },
-      {
         "num": 4,
         "start": null,
         "end": null,
-        "subject": "ספרות",
-        "teacher": "רוחלה",
-        "room": "ט'3",
+        "subject": "מתמטיקה",
+        "teacher": "קרן/חגית",
+        "room": null,
         "status": null
       },
       {
         "num": 5,
         "start": null,
         "end": null,
-        "subject": "רופא שיניים",
-        "teacher": "איתן/בתיה",
+        "subject": "מועד ב בעברית",
+        "teacher": "קרן/חגית",
         "room": null,
         "status": "changed"
       },
@@ -112,10 +52,10 @@
         "num": 6,
         "start": null,
         "end": null,
-        "subject": "תרבויות/חינוך",
-        "teacher": "אמיר/בתיה",
+        "subject": "מועד ב בעברית",
+        "teacher": null,
         "room": null,
-        "status": null
+        "status": "changed"
       }
     ]
   }
