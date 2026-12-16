@@ -1,22 +1,22 @@
 [
   {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "class": "ט׳3",
     "lessons": [
       {
         "num": 1,
         "start": null,
         "end": null,
-        "subject": "באודיטוריום",
-        "teacher": "בתיה",
+        "subject": "ספרדית / פיזיולוגיה של המאמץ",
+        "teacher": "אינה/בתיה",
         "room": null,
-        "status": "changed"
+        "status": null
       },
       {
         "num": 2,
         "start": null,
         "end": null,
-        "subject": "באודיטוריום",
+        "subject": "הדרכה לקראת ההתרמות",
         "teacher": "בתיה",
         "room": null,
         "status": "changed"
@@ -25,13 +25,22 @@
         "num": 3,
         "start": null,
         "end": null,
-        "subject": "ביולוגיה",
-        "teacher": "רונית",
-        "room": "ט'3",
+        "subject": "מתמטיקה",
+        "teacher": "קרן/חגית",
+        "room": null,
         "status": null
       },
       {
         "num": 4,
+        "start": null,
+        "end": null,
+        "subject": "אנגלית",
+        "teacher": "רונית/אינה",
+        "room": null,
+        "status": null
+      },
+      {
+        "num": 5,
         "start": null,
         "end": null,
         "subject": "מתמטיקה",
@@ -40,22 +49,73 @@
         "status": null
       },
       {
+        "num": 6,
+        "start": null,
+        "end": null,
+        "subject": "אנגלית",
+        "teacher": "רונית/אינה",
+        "room": null,
+        "status": null
+      }
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "class": "ט׳3",
+    "lessons": [
+      {
+        "num": 1,
+        "start": null,
+        "end": null,
+        "subject": "פיזיקה",
+        "teacher": "יובל",
+        "room": null,
+        "status": "changed"
+      },
+      {
+        "num": 2,
+        "start": null,
+        "end": null,
+        "subject": "פיזיקה",
+        "teacher": "תמי",
+        "room": null,
+        "status": "changed"
+      },
+      {
+        "num": 3,
+        "start": null,
+        "end": null,
+        "subject": "חינוך גופני",
+        "teacher": "איתן/בתיה",
+        "room": null,
+        "status": null
+      },
+      {
+        "num": 4,
+        "start": null,
+        "end": null,
+        "subject": "היסטוריה",
+        "teacher": "לין",
+        "room": "ט'3",
+        "status": null
+      },
+      {
         "num": 5,
         "start": null,
         "end": null,
-        "subject": "מועד ב בעברית",
-        "teacher": "קרן/חגית",
-        "room": null,
-        "status": "changed"
+        "subject": "חינוך",
+        "teacher": "בתיה",
+        "room": "ט'3",
+        "status": null
       },
       {
         "num": 6,
         "start": null,
         "end": null,
-        "subject": "מועד ב בעברית",
-        "teacher": null,
+        "subject": "מזרחנות-רב תרבות",
+        "teacher": "יובל",
         "room": null,
-        "status": "changed"
+        "status": null
       }
     ]
   }

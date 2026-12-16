@@ -1,11 +1,5 @@
 [
   {
-    "eventDate": "2026-12-14",
-    "type": "QUIZ",
-    "typeLabel": "בוחן",
-    "title": "מתמטיקה"
-  },
-  {
     "eventDate": "2026-12-17",
     "type": "EXAM",
     "typeLabel": "מבחן",
