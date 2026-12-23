@@ -1,56 +1,5 @@
 [
   {
-    "date": "2026-12-22",
-    "class": "ט׳3",
-    "lessons": [
-      {
-        "num": 1,
-        "start": null,
-        "end": null,
-        "subject": "+מועד ב פיזיקה",
-        "teacher": "תמי",
-        "room": "ח1",
-        "status": "changed"
-      },
-      {
-        "num": 2,
-        "start": null,
-        "end": null,
-        "subject": "+מועד ב פיזיקה",
-        "teacher": "בתיה/אינה",
-        "room": null,
-        "status": "changed"
-      },
-      {
-        "num": 3,
-        "start": null,
-        "end": null,
-        "subject": "הרצאה באודיטוריום",
-        "teacher": "בתיה",
-        "room": null,
-        "status": "changed"
-      },
-      {
-        "num": 4,
-        "start": null,
-        "end": null,
-        "subject": "מתמטיקה",
-        "teacher": "קרן/חגית",
-        "room": null,
-        "status": null
-      },
-      {
-        "num": 5,
-        "start": null,
-        "end": null,
-        "subject": "מתמטיקה",
-        "teacher": "קרן/חגית",
-        "room": null,
-        "status": null
-      }
-    ]
-  },
-  {
     "date": "2026-12-23",
     "class": "ט׳3",
     "lessons": [
@@ -107,6 +56,66 @@
         "teacher": "רונית/אינה",
         "room": null,
         "status": null
+      }
+    ]
+  },
+  {
+    "date": "2026-12-24",
+    "class": "ט׳3",
+    "lessons": [
+      {
+        "num": 1,
+        "start": null,
+        "end": null,
+        "subject": "ערבית",
+        "teacher": "יובל",
+        "room": "ט'3",
+        "status": null
+      },
+      {
+        "num": 2,
+        "start": null,
+        "end": null,
+        "subject": "עברית",
+        "teacher": "תמי",
+        "room": "ט'3",
+        "status": null
+      },
+      {
+        "num": 3,
+        "start": null,
+        "end": null,
+        "subject": "בית מורשת בגין",
+        "teacher": "בתיה/חני",
+        "room": null,
+        "status": "changed"
+      },
+      {
+        "num": 4,
+        "start": null,
+        "end": null,
+        "subject": "היסטוריה",
+        "teacher": "לין",
+        "room": null,
+        "status": "cancelled"
+      },
+      {
+        "num": 5,
+        "start": null,
+        "end": null,
+        "subject": "חינוך",
+        "teacher": "בתיה",
+        "room": null,
+        "status": "cancelled"
+      },
+      {
+        "num": 6,
+        "start": null,
+        "end": null,
+        "subject": "מזרחנות-רב תרבות",
+        "teacher": "יובל",
+        "room": null,
+        "status": "cancelled"
       }
     ]
   }
