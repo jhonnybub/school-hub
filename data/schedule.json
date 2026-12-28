@@ -1,65 +1,5 @@
 [
   {
-    "date": "2026-12-27",
-    "class": "ט׳3",
-    "lessons": [
-      {
-        "num": 1,
-        "start": null,
-        "end": null,
-        "subject": "פיזיקה",
-        "teacher": "סבטלנה",
-        "room": "מעבדה ב'",
-        "status": null
-      },
-      {
-        "num": 2,
-        "start": null,
-        "end": null,
-        "subject": "ביולוגיה",
-        "teacher": "רונית",
-        "room": "ט'3",
-        "status": null
-      },
-      {
-        "num": 3,
-        "start": null,
-        "end": null,
-        "subject": "ספרות",
-        "teacher": "רוחלה",
-        "room": "ט'3",
-        "status": null
-      },
-      {
-        "num": 4,
-        "start": null,
-        "end": null,
-        "subject": "ספרות",
-        "teacher": "רוחלה",
-        "room": "ט'3",
-        "status": null
-      },
-      {
-        "num": 5,
-        "start": null,
-        "end": null,
-        "subject": "תרבות",
-        "teacher": "אמיר",
-        "room": null,
-        "status": "changed"
-      },
-      {
-        "num": 6,
-        "start": null,
-        "end": null,
-        "subject": "תרבויות / חינוך",
-        "teacher": "אמיר/בתיה",
-        "room": null,
-        "status": "cancelled"
-      }
-    ]
-  },
-  {
     "date": "2026-12-28",
     "class": "ט׳3",
     "lessons": [
@@ -124,6 +64,57 @@
         "subject": "מתמטיקה 5 יח'",
         "teacher": "קרן",
         "room": "ט'3",
+        "status": null
+      }
+    ]
+  },
+  {
+    "date": "2026-12-29",
+    "class": "ט׳3",
+    "lessons": [
+      {
+        "num": 1,
+        "start": null,
+        "end": null,
+        "subject": "היסטוריה",
+        "teacher": "לין",
+        "room": "ט'3",
+        "status": null
+      },
+      {
+        "num": 2,
+        "start": null,
+        "end": null,
+        "subject": "ספרדית / פיזיולוגיה של המאמץ",
+        "teacher": "אינה/בתיה",
+        "room": null,
+        "status": null
+      },
+      {
+        "num": 3,
+        "start": null,
+        "end": null,
+        "subject": "ביולוגיה",
+        "teacher": "רונית",
+        "room": "ט'3",
+        "status": null
+      },
+      {
+        "num": 4,
+        "start": null,
+        "end": null,
+        "subject": "מתמטיקה",
+        "teacher": "קרן/חגית",
+        "room": null,
+        "status": null
+      },
+      {
+        "num": 5,
+        "start": null,
+        "end": null,
+        "subject": "מתמטיקה",
+        "teacher": "קרן/חגית",
+        "room": null,
         "status": null
       }
     ]
