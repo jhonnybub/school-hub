@@ -1,56 +1,5 @@
 [
   {
-    "date": "2026-12-29",
-    "class": "ט׳3",
-    "lessons": [
-      {
-        "num": 1,
-        "start": null,
-        "end": null,
-        "subject": "היסטוריה",
-        "teacher": "לין",
-        "room": "ט'3",
-        "status": null
-      },
-      {
-        "num": 2,
-        "start": null,
-        "end": null,
-        "subject": "ספרדית / פיזיולוגיה של המאמץ",
-        "teacher": "אינה/בתיה",
-        "room": null,
-        "status": null
-      },
-      {
-        "num": 3,
-        "start": null,
-        "end": null,
-        "subject": "ביולוגיה",
-        "teacher": "רונית",
-        "room": "ט'3",
-        "status": null
-      },
-      {
-        "num": 4,
-        "start": null,
-        "end": null,
-        "subject": "מתמטיקה",
-        "teacher": "קרן/חגית",
-        "room": null,
-        "status": null
-      },
-      {
-        "num": 5,
-        "start": null,
-        "end": null,
-        "subject": "מתמטיקה",
-        "teacher": "קרן/חגית",
-        "room": null,
-        "status": null
-      }
-    ]
-  },
-  {
     "date": "2026-12-30",
     "class": "ט׳3",
     "lessons": [
@@ -67,19 +16,19 @@
         "num": 2,
         "start": null,
         "end": null,
-        "subject": "תנך",
-        "teacher": "ורד",
-        "room": "ט'3",
-        "status": null
+        "subject": "פיזיקה",
+        "teacher": "סבטלנה",
+        "room": null,
+        "status": "changed"
       },
       {
         "num": 3,
         "start": null,
         "end": null,
-        "subject": "מתמטיקה",
-        "teacher": "קרן/חגית",
+        "subject": "לא צוין",
+        "teacher": "חגית/גרשון",
         "room": null,
-        "status": null
+        "status": "changed"
       },
       {
         "num": 4,
@@ -94,19 +43,79 @@
         "num": 5,
         "start": null,
         "end": null,
-        "subject": "מתמטיקה",
-        "teacher": "קרן/חגית",
+        "subject": "אנגלית",
+        "teacher": "רונית/חגית",
         "room": null,
-        "status": null
+        "status": "changed"
       },
       {
         "num": 6,
         "start": null,
         "end": null,
         "subject": "אנגלית",
-        "teacher": "רונית",
+        "teacher": "רונית/אינה",
         "room": null,
-        "status": "changed"
+        "status": "cancelled"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-31",
+    "class": "ט׳3",
+    "lessons": [
+      {
+        "num": 1,
+        "start": null,
+        "end": null,
+        "subject": "ערבית",
+        "teacher": "יובל",
+        "room": "ט'3",
+        "status": null
+      },
+      {
+        "num": 2,
+        "start": null,
+        "end": null,
+        "subject": "עברית",
+        "teacher": "תמי",
+        "room": "ט'3",
+        "status": null
+      },
+      {
+        "num": 3,
+        "start": null,
+        "end": null,
+        "subject": "חינוך גופני",
+        "teacher": "איתן/בתיה",
+        "room": null,
+        "status": null
+      },
+      {
+        "num": 4,
+        "start": null,
+        "end": null,
+        "subject": "היסטוריה",
+        "teacher": "לין",
+        "room": "ט'3",
+        "status": null
+      },
+      {
+        "num": 5,
+        "start": null,
+        "end": null,
+        "subject": "חינוך",
+        "teacher": "בתיה",
+        "room": "ט'3",
+        "status": null
+      },
+      {
+        "num": 6,
+        "start": null,
+        "end": null,
+        "subject": "מזרחנות-רב תרבות",
+        "teacher": "יובל",
+        "room": null,
+        "status": null
       }
     ]
   }
