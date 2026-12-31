@@ -1,65 +1,5 @@
 [
   {
-    "date": "2026-12-30",
-    "class": "ט׳3",
-    "lessons": [
-      {
-        "num": 1,
-        "start": null,
-        "end": null,
-        "subject": "כל הכתה",
-        "teacher": "בתיה",
-        "room": null,
-        "status": "changed"
-      },
-      {
-        "num": 2,
-        "start": null,
-        "end": null,
-        "subject": "פיזיקה",
-        "teacher": "סבטלנה",
-        "room": null,
-        "status": "changed"
-      },
-      {
-        "num": 3,
-        "start": null,
-        "end": null,
-        "subject": "לא צוין",
-        "teacher": "חגית/גרשון",
-        "room": null,
-        "status": "changed"
-      },
-      {
-        "num": 4,
-        "start": null,
-        "end": null,
-        "subject": "אנגלית",
-        "teacher": "רונית/אינה",
-        "room": null,
-        "status": null
-      },
-      {
-        "num": 5,
-        "start": null,
-        "end": null,
-        "subject": "אנגלית",
-        "teacher": "רונית/חגית",
-        "room": null,
-        "status": "changed"
-      },
-      {
-        "num": 6,
-        "start": null,
-        "end": null,
-        "subject": "אנגלית",
-        "teacher": "רונית/אינה",
-        "room": null,
-        "status": "cancelled"
-      }
-    ]
-  },
-  {
     "date": "2026-12-31",
     "class": "ט׳3",
     "lessons": [
@@ -116,6 +56,66 @@
         "teacher": "יובל",
         "room": null,
         "status": null
+      }
+    ]
+  },
+  {
+    "date": "2027-01-03",
+    "class": "ט׳3",
+    "lessons": [
+      {
+        "num": 1,
+        "start": null,
+        "end": null,
+        "subject": "פיזיקה",
+        "teacher": "סבטלנה",
+        "room": "מעבדה ב'",
+        "status": null
+      },
+      {
+        "num": 2,
+        "start": null,
+        "end": null,
+        "subject": "ביולוגיה",
+        "teacher": "רונית",
+        "room": "ט'3",
+        "status": null
+      },
+      {
+        "num": 3,
+        "start": null,
+        "end": null,
+        "subject": "היסטוריה",
+        "teacher": "רוחלה",
+        "room": null,
+        "status": "changed"
+      },
+      {
+        "num": 4,
+        "start": null,
+        "end": null,
+        "subject": "ספרות",
+        "teacher": "רוחלה",
+        "room": "ט'3",
+        "status": null
+      },
+      {
+        "num": 5,
+        "start": null,
+        "end": null,
+        "subject": "בנות-בתיה / בנים-ביטול / אמיר-רב תרבותי",
+        "teacher": "בתיה/אמיר",
+        "room": null,
+        "status": "changed"
+      },
+      {
+        "num": 6,
+        "start": null,
+        "end": null,
+        "subject": "תרבויות / חינוך",
+        "teacher": "אמיר/בתיה",
+        "room": null,
+        "status": "cancelled"
       }
     ]
   }
